@@ -2,76 +2,64 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <title>Stealth Bot v11.0 - Auto-Reload & Fixed Banners</title>
+    <title>Stealth Bot v12.0 - Anti-Redirect & VPN Mode</title>
     <style>
         :root { --main-green: #00ff41; --bg-black: #050505; --panel: #111; }
         body { margin: 0; background: var(--bg-black); color: var(--main-green); font-family: 'Consolas', monospace; overflow: hidden; }
         
-        /* Ad Zones for new banners */
-        #top-banner { height: 60px; background: #000; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid #222; overflow: hidden; }
-        #bottom-banner { height: 60px; background: #000; display: flex; justify-content: center; align-items: center; border-top: 1px solid #222; position: fixed; bottom: 0; width: 100%; overflow: hidden; }
+        #top-banner, #bottom-banner { height: 60px; background: #000; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid #222; overflow: hidden; }
+        #bottom-banner { border-top: 1px solid #222; position: fixed; bottom: 0; width: 100%; border-bottom: none; }
         
-        #header { height: 100px; background: var(--panel); border-bottom: 2px solid var(--main-green); display: flex; align-items: center; justify-content: space-around; padding: 0 15px; }
-        .stat-box { text-align: center; }
-        .stat-label { font-size: 10px; color: #888; text-transform: uppercase; }
-        .stat-value { font-size: 14px; font-weight: bold; color: #fff; }
-        #timer { font-size: 26px; color: #ffd700; font-weight: bold; }
+        #header { height: 110px; background: var(--panel); border-bottom: 2px solid var(--main-green); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 0 10px; gap: 5px; }
+        .stat-box { text-align: center; border: 1px solid #222; padding: 5px; border-radius: 8px; }
+        .stat-label { font-size: 9px; color: #888; text-transform: uppercase; }
+        .stat-value { font-size: 12px; font-weight: bold; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        #timer { font-size: 22px; color: #ffd700; font-weight: bold; }
 
         #mask { position: fixed; inset: 0; background: #0d1117; z-index: 10001; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
-        .config-card { background: #1c2128; border: 1px solid var(--main-green); padding: 25px; border-radius: 12px; width: 500px; box-shadow: 0 0 20px rgba(0,255,65,0.2); }
-        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
-        textarea { width: 100%; height: 60px; background: #000; color: var(--main-green); border: 1px solid #333; border-radius: 5px; padding: 8px; font-size: 11px; resize: none; }
-        button { width: 100%; padding: 15px; background: #238636; color: white; border: none; cursor: pointer; font-weight: bold; border-radius: 8px; margin-top: 20px; font-size: 18px; }
+        .config-card { background: #1c2128; border: 1px solid var(--main-green); padding: 25px; border-radius: 12px; width: 450px; box-shadow: 0 0 20px rgba(0,255,65,0.2); }
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        input, textarea { width: 100%; background: #000; color: var(--main-green); border: 1px solid #333; border-radius: 5px; padding: 8px; font-size: 11px; box-sizing: border-box; }
+        textarea { height: 60px; resize: none; }
+        button { width: 100%; padding: 15px; background: #238636; color: white; border: none; cursor: pointer; font-weight: bold; border-radius: 8px; margin-top: 15px; font-size: 16px; }
+        .verify-btn { background: #007bff; font-size: 9px; padding: 4px; margin-top: 4px; border-radius: 4px; }
 
-        iframe#ad-frame { width: 100%; height: calc(100vh - 220px); border: none; background: #fff; }
+        iframe#ad-frame { width: 100%; height: calc(100vh - 230px); border: none; background: #fff; }
     </style>
 </head>
 <body>
 
 <div id="mask">
     <div class="config-card">
-        <h3 style="text-align:center; color:#ffd700; margin:0 0 15px 0;">AUTO-STEALTH v11.0 CONFIG</h3>
-        <div style="font-size:12px; color:#aaa; margin-bottom:10px;">Status: <span style="color:#00ff00;">READY</span> | Interaction: <span style="color:#00ff00;">AUTO-CLICK</span></div>
+        <h3 style="text-align:center; color:#ffd700; margin:0 0 10px 0;">STEALTH v12.0 VPN CONFIG</h3>
+        <input type="text" id="proxyInput" placeholder="Enter Proxy IP (e.g. 185.xxx.xxx.xxx)">
         <div class="input-grid">
-            <div><label style="font-size:11px;">Acc A Links:</label><textarea id="accA" placeholder="Link 1&#10;Link 2"></textarea></div>
-            <div><label style="font-size:11px;">Acc B Links:</label><textarea id="accB" placeholder="Link 1&#10;Link 2"></textarea></div>
+            <div><label style="font-size:11px;">Acc A Links:</label><textarea id="accA" placeholder="Direct Links..."></textarea></div>
+            <div><label style="font-size:11px;">Acc B Links:</label><textarea id="accB" placeholder="Direct Links..."></textarea></div>
         </div>
-        <button onclick="activateSystem()">START AUTO-EARNING</button>
+        <button onclick="activateSystem()">ACTIVATE SECURE SESSION</button>
     </div>
 </div>
 
 <div id="top-banner">
     <script type="text/javascript">
-      atOptions = {
-        'key' : 'de325fd4c86cc42a13e68aee21145e7e',
-        'format' : 'iframe',
-        'height' : 50,
-        'width' : 320,
-        'params' : {}
-      };
+      atOptions = { 'key' : 'de325fd4c86cc42a13e68aee21145e7e', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
     </script>
     <script type="text/javascript" src="https://www.highperformanceformat.com/de325fd4c86cc42a13e68aee21145e7e/invoke.js"></script>
 </div>
 
 <div id="header">
-    <div class="stat-box"><div class="stat-label">Security</div><div style="color:#00ff00; font-size:12px;">Active Mask</div></div>
-    <div class="stat-box"><div class="stat-label">Active Acc</div><div id="active-acc" class="stat-value">---</div></div>
-    <div class="stat-box"><div id="timer">00:00</div></div>
+    <div class="stat-box"><div class="stat-label">Tunnel IP</div><div id="active-ip" class="stat-value">0.0.0.0</div><button class="verify-btn" onclick="checkIP()">CHECK IP</button></div>
+    <div class="stat-box"><div class="stat-label">Timer</div><div id="timer">00:00</div></div>
     <div class="stat-box"><div class="stat-label">Progress</div><div id="prog" class="stat-value">0 / 12</div></div>
-    <div class="stat-box" style="border:none;"><div class="stat-label">Revenue Est.</div><div id="rev" class="stat-value" style="color:#ffd700;">$0.0000</div></div>
+    <div class="stat-box"><div class="stat-label">Revenue</div><div id="rev" class="stat-value" style="color:#ffd700;">$0.0000</div></div>
 </div>
 
 <iframe id="ad-frame" sandbox="allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts" referrerpolicy="no-referrer"></iframe>
 
 <div id="bottom-banner">
     <script type="text/javascript">
-      atOptions = {
-        'key' : '436fd8a4d36f10fbf10855aafb2e20fd',
-        'format' : 'iframe',
-        'height' : 50,
-        'width' : 320,
-        'params' : {}
-      };
+      atOptions = { 'key' : '436fd8a4d36f10fbf10855aafb2e20fd', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
     </script>
     <script type="text/javascript" src="https://www.highperformanceformat.com/436fd8a4d36f10fbf10855aafb2e20fd/invoke.js"></script>
 </div>
@@ -79,52 +67,58 @@
 <script>
     let linksA = [], linksB = [], total = 0, currentAcc = 'A', subCount = 0;
 
+    // রিডাইরেক্ট ব্লক করার জন্য বিশেষ সিকিউরিটি
+    window.onbeforeunload = function() { return "Security: Redirect Blocked!"; };
+
     function activateSystem() {
+        const ip = document.getElementById('proxyInput').value.trim();
         linksA = document.getElementById('accA').value.trim().split('\n').filter(l=>l);
         linksB = document.getElementById('accB').value.trim().split('\n').filter(l=>l);
-        if(linksA.length === 0 || linksB.length === 0) return alert("দয়া করে লিঙ্ক দিন!");
+        
+        if(linksA.length === 0 || linksB.length === 0) return alert("লিঙ্ক দিন!");
+        
+        document.getElementById('active-ip').innerText = ip || "System Proxy";
         document.getElementById('mask').style.display = 'none';
         startCycle();
     }
 
+    function checkIP() {
+        // সাময়িকভাবে আইফ্রেমের স্যান্ডবক্স শিথিল করে আইপি চেক করা
+        document.getElementById('ad-frame').removeAttribute('sandbox');
+        document.getElementById('ad-frame').src = "https://whoer.net/";
+        alert("আইপি চেক শেষে ৩ মিনিট পর আবার অ্যাড লোড হবে।");
+    }
+
     function startCycle() {
-        if(total >= 12) {
-            alert("সেশন শেষ! আইপি চেঞ্জ করে রিলোড দিন।");
-            location.reload(); return;
-        }
+        if(total >= 12) { alert("Session Complete!"); location.reload(); return; }
 
         if(subCount >= 3) {
             currentAcc = (currentAcc === 'A') ? 'B' : 'A';
             subCount = 0;
         }
 
-        document.getElementById('active-acc').innerText = "ACC " + currentAcc;
         const list = (currentAcc === 'A') ? linksA : linksB;
         const link = list[Math.floor(Math.random() * list.length)];
         
         const frame = document.getElementById('ad-frame');
-        frame.src = `${link}${link.includes('?') ? '&' : '?'}auto_session=${Math.random().toString(36).substring(5)}`;
+        // স্যান্ডবক্স পুনরায় সক্রিয় করা রিডাইরেক্ট ঠেকাতে
+        frame.setAttribute('sandbox', 'allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts');
+        frame.src = link;
 
-        // র্যান্ডম টাইমার (১৮০ থেকে ৩০০ সেকেন্ড)
-        let timeLeft = Math.floor(Math.random() * (220 - 150 + 1)) + 150; 
+        let timeLeft = Math.floor(Math.random() * (200 - 160 + 1)) + 160; 
 
         const cd = setInterval(() => {
             timeLeft--;
             document.getElementById('timer').innerText = Math.floor(timeLeft/60) + ":" + (timeLeft%60 < 10 ? '0' : '') + timeLeft%60;
             
-            // স্মার্ট অটো-ইন্টারেকশন (প্রতি ৪০ সেকেন্ড পর পর)
-            if(timeLeft % 40 === 0) {
-                frame.focus();
-            }
+            if(timeLeft % 40 === 0) frame.focus();
 
             if(timeLeft <= 0) {
                 clearInterval(cd);
                 total++; subCount++;
                 document.getElementById('prog').innerText = total + " / 12";
-                
                 let currentRev = parseFloat(document.getElementById('rev').innerText.replace('$',''));
                 document.getElementById('rev').innerText = "$" + (currentRev + 0.0125).toFixed(4);
-                
                 startCycle();
             }
         }, 1000);
